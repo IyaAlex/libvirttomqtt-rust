@@ -1,0 +1,13 @@
+[package]
+name = "libvirt2mqtt"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+rumqttc = "0.24"        # Client MQTT
+ssh2 = "0.9"           # Client SSH
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+ssh-key = "0.6"        # Pour gérer les clés privées

@@ -1,0 +1,13 @@
+[ssh]
+host = "192.168.3.253"
+user = "homeassistant"
+key_path = "id_rsa"
+
+[mqtt]
+broker = "192.168.2.254"
+port = 1883
+topic_prefix = "libvirt2mqtt-prchaos"
+
+[bridge]
+name = "PrChaos"
+ignored_vms = ["", "", ""]

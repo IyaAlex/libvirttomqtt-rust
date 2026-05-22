@@ -1,0 +1,10 @@
+services:
+  libvirt2mqtt:
+    build: .
+    container_name: libvirt2mqtt
+    restart: unless-stopped
+    volumes:
+      - ./config.toml:/config/config.toml:ro
+      - ~/.ssh/id_rsa:/config/id_rsa:ro
+    environment:
+      - RUST_LOG=info
