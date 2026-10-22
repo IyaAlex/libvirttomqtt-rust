@@ -2,6 +2,9 @@ use serde::Deserialize;
 
 #[derive(Deserialize, Clone)]
 pub struct Config {
+    #[serde(default)]
+    pub local: LocalConfig,
+    #[serde(default)]
     pub ssh: SshConfig,
     pub mqtt: MqttConfig,
     pub bridge: BridgeConfig,
@@ -14,12 +17,40 @@ pub struct SshConfig {
     pub key_path: String,
 }
 
+impl Default for SshConfig {
+    fn default() -> Self {
+        SshConfig {
+            host: String::new(),
+            user: String::new(),
+            key_path: String::new(),
+        }
+    }
+}
+
+impl SshConfig {
+    pub fn is_configured(&self) -> bool {
+        !self.host.is_empty() && !self.user.is_empty()
+    }
+}
+
 #[derive(Deserialize, Clone)]
 pub struct MqttConfig {
     pub broker: String,
     pub port: u16,
     pub topic_prefix: String,
     pub user: String,
+}
+
+#[derive(Deserialize, Clone, Default)]
+pub struct LocalConfig {
+    #[serde(default)]
+    pub enabled: bool,
+    #[serde(default = "default_sudo")]
+    pub use_sudo: bool,
+}
+
+fn default_sudo() -> bool {
+    true
 }
 
 #[derive(Deserialize, Clone)]

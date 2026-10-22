@@ -1,3 +1,9 @@
+[local]
+# Exécuter les commandes localement (virsh) au lieu de passer par SSH
+enabled = true
+# Utiliser sudo pour exécuter les commandes virsh
+use_sudo = true
+
 [ssh]
 host = "192.168.3.253"
 user = "homeassistant"
@@ -7,6 +13,7 @@ key_path = "id_rsa"
 broker = "192.168.2.254"
 port = 1883
 topic_prefix = "libvirt2mqtt-prchaos"
+user = "libvirt2mqtt"
 
 [bridge]
 name = "PrChaos"
