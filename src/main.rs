@@ -49,7 +49,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                                 println!("[Action] {} sur la VM {}", cmd, detected_vm);
 
                                 if config.local.enabled {
-                                    let full_cmd = format!("sudo virsh {} {}", cmd, detected_vm);
+                                    let full_cmd = if use_sudo {
+                                        format!("sudo virsh {} {}", cmd, detected_vm)
+                                    } else {
+                                        format!("virsh {} {}", cmd, detected_vm)
+                                    };
                                     tokio::task::spawn_blocking(move || {
                                         let _ = execute_local_command(use_sudo, &full_cmd);
                                     });
