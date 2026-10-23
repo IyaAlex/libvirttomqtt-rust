@@ -4,6 +4,12 @@ Bridge between [Libvirt](https://libvirt.org/) (KVM/QEMU virtual machines) and [
 
 Monitors VM state (running/stopped) and exposes MQTT topics to start or shutdown VMs remotely.
 
+## Credits
+
+- **Created by**: Gemini
+- **Maintained by**: Qwen 3.6-35b-a3b
+- **Fully vibecoded**
+- 
 ## Features
 
 - **VM monitoring** — polls `virsh list --all` every 30 seconds and publishes state to MQTT
@@ -101,18 +107,18 @@ After the bridge starts, Home Assistant will auto-discover each VM as a switch u
 ## Architecture
 
 ```
-┌──────────────┐     virsh list     ┌───────────┐
-│  libvirt2mqtt ├───────────────────►│ virsh     │
-│  (this app)   │                    │ (local/   │
-│               │◄───────────────────│  remote)  │
-│               │                    └───────────┘
+┌───────────────┐     virsh list    ┌───────────┐
+│  libvirt2mqtt ├──────────────────►│ virsh     │
+│  (this app)   │                   │ (local/   │
+│               │◄──────────────────│  remote)  │
+│               │                   └───────────┘
 │  polls every  │
 │  30 seconds   │
 └───────┬───────┘
         │ MQTT
         ▼
 ┌───────────────┐     ON/OFF commands
-│   MQTT broker  │◄──────────────────
+│   MQTT broker │◄──────────────────
 │               │───────────────────►  state updates
 └───────┬───────┘
         │
